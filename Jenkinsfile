@@ -30,7 +30,7 @@ pipeline {
                  sh 'docker push amitfreeze/aug_wd_micro_frontend:$TAG'
                  sh 'docker push amitfreeze/aug_wd_micro_frontend:latest'
 
-                 sh 'docker compose down || true'
+                
                  
             }       
          
@@ -38,6 +38,7 @@ pipeline {
    } 
   stage('deploy') {
       steps {
+            sh 'docker compose down || true'
             sh 'docker compose up -d'
       }
   } 
