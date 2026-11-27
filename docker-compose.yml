@@ -12,17 +12,17 @@ services:  #the containers
       - mysql-data:/var/lib/mysql
       - ~/db/init.sql:/docker-entrypoint-initdb.d/init.sql
     networks: [school-net]
-    
+
   student-app:
-    image: school-mico-student:latest
+    image: amitfreeze/aug_wd_micro_student:latest
     container_name: student-app
     networks: [school-net]
   course-app:
-    image: school-mico-course:latest
+    image: amitfreeze/aug_wd_micro_course:latest
     container_name: course-app
     networks: [school-net]
   frontend-app:
-    image: school-mico-frontend:latest
+    image: amitfreeze/aug_wd_micro_frontend:latest
     container_name: frontend-app
     ports: 
       - "5000:5000"
